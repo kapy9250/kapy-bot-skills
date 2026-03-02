@@ -38,9 +38,10 @@ Use these categories:
   - New **root directory**: ignore by default unless clearly OpenClaw agent assets (`memory/`, `skills/`, `config/`, `prompts/`, `templates/`, `references/`, `tasks/`).
   - New **root file**: classify source first; keep only agent/system files, ignore user-created or service-generated artifacts.
   - If source cannot be judged with high confidence: stop and report as `needs_user_decision`.
-- Keep and commit only meaningful assets (docs/config/skill updates/memory under policy).
-- Revert or ignore runtime noise (cache/temp/state files).
-- If repeated noise appears, update `.gitignore` before commit.
+- Keep and commit only meaningful assets (docs/config/skill updates/**memory by default must be tracked**).
+- `memory/**` changes are tracked by default unless you explicitly ask to exclude a specific subtree.
+- Revert or ignore runtime noise (cache/temp/state files), but do **not** blanket-ignore `memory/`.
+- If repeated noise appears, update `.gitignore` before commit (excluding `memory/` unless explicitly approved).
 
 ### B) AHEAD_UNPUSHED
 - Review commit list (`upstream..HEAD`).
